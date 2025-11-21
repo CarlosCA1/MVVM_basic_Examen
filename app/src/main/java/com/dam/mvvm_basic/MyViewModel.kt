@@ -17,6 +17,10 @@ class MyViewModel(): ViewModel() {
     // patron de diseño observer
     val estadoActual = MutableStateFlow(Estados.INICIO)
 
+    val estadoActualAuxiliar = MutableStateFlow(EstadosAuxiliares.AUX1)
+
+    val contador = MutableStateFlow(5)
+
     // este va a ser nuestra lista para la secuencia random
     // usamos mutable, ya que la queremos modificar
     var _numbers = MutableStateFlow(0)
@@ -88,6 +92,23 @@ class MyViewModel(): ViewModel() {
             Log.d(TAG_LOG, "estado (corutina): ${estadoAux}")
             Log.d(TAG_LOG, "mensaje (corutina): ${msg}")
             delay(1500)
+        }
+    }
+
+    //Realizamos la cuenta atrás y hacemos que el estado vuelva al inicio
+    fun cuentaAtras() {
+        Log.d("View", "CuentaAtras")
+        viewModelScope.launch {
+            Log.d("Currutina", "${estadoActualAuxiliar.value}")
+            if (estadoActualAuxiliar.value == EstadosAuxiliares.AUX1) {
+                while (contador.value > 0) {
+                    contador.value -= 1
+                    delay(1000)
+                }
+                if (contador.value == 1) {
+                    estadoActual.value == Estados.INICIO
+                }
+            }
         }
     }
 }

@@ -97,6 +97,10 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
     // para que sea mas facil la etiqueta del log
     val TAG_LOG = "miDebug"
 
+    val contador = miViewModel.contador.collectAsState().value
+
+    val estadoActualAuxiliar  = miViewModel.estadoActualAuxiliar.collectAsState().value
+
     // variable para el estado del boton
     var _activo = miViewModel.estadoActual.collectAsState().value.start_activo
 
@@ -128,6 +132,8 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
         onClick = {
             Log.d(TAG_LOG, "Dentro del Start - Estado: ${miViewModel.estadoActual.value.name}")
             miViewModel.crearRandom()
+            //Llamamos a la función del contador
+            miViewModel.cuentaAtras()
         },
         modifier = Modifier
             .size((100).dp, (40).dp)
@@ -135,4 +141,9 @@ fun Boton_Start(miViewModel: MyViewModel, enum_color: Colores) {
         // utilizamos el texto del enum
         Text(text = enum_color.txt, fontSize = 10.sp)
     }
+
+    //Añadimos un texto para ver el contador
+    Text(
+        "Contador: $contador"
+    )
 }
