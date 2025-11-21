@@ -7,7 +7,11 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
-class MyViewModel(): ViewModel() {
+class MyViewModel private constructor(): ViewModel() {
+
+    companion object {
+        val instance = MyViewModel()
+    }
 
     // etiqueta para logcat
     private val TAG_LOG = "miDebug"
