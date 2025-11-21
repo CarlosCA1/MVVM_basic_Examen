@@ -41,7 +41,7 @@ enum class Estados(val start_activo: Boolean, val boton_activo: Boolean) {
  * Estados auxiliares para corutinas en el ViewModel
  * @param txt: String nombre del estado
  */
-enum class EstadosAuxiliares(val txt: String) {
+enum class EstadosAuxiliares(val txt: String, val funcion:()-> Unit) {
     AUX1(txt = "aux1"),
     AUX2(txt = "aux2"),
     AUX3(txt = "aux3"),
